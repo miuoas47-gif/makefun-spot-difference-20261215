@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twinlight Atelier — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header id="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span></span><span></span></div>
+      <div>
+        <h1>Twinlight Atelier</h1>
+        <p>Two paintings. A handful of quiet lies. Find them all.</p>
+      </div>
+    </div>
+    <div class="hud" role="status" aria-live="polite">
+      <div class="hud-cell"><label>Scene</label><strong id="hud-level">1 · Harbor Dawn</strong></div>
+      <div class="hud-cell big"><label>Found</label><strong id="hud-found">0 / 7</strong></div>
+      <div class="hud-cell big accent"><label>Still hiding</label><strong id="hud-remain">7</strong></div>
+      <div class="hud-cell"><label>Score</label><strong id="hud-score">0</strong></div>
+      <div class="hud-cell"><label>Streak</label><strong id="hud-streak">—</strong></div>
+    </div>
+  </header>
+
+  <section id="timer-wrap" aria-label="Time remaining">
+    <span id="timer-label">2:30</span>
+    <div id="timer-track"><div id="timer-fill"></div></div>
+    <span id="timer-note">a wrong tap costs 5 seconds</span>
+  </section>
+
+  <section id="stage">
+    <figure class="panel">
+      <figcaption><span class="tag">ORIGINAL</span><span class="panel-note">click either painting</span></figcaption>
+      <div class="canvas-wrap">
+        <canvas id="panel-a" width="560" height="420"></canvas>
+        <div class="reticle" id="reticle-a" hidden></div>
+      </div>
+    </figure>
+    <div id="divider" aria-hidden="true"><span>≠</span></div>
+    <figure class="panel">
+      <figcaption><span class="tag alt">THE TWIN</span><span class="panel-note" id="found-note">nothing found yet</span></figcaption>
+      <div class="canvas-wrap">
+        <canvas id="panel-b" width="560" height="420"></canvas>
+        <div class="reticle" id="reticle-b" hidden></div>
+      </div>
+    </figure>
+    <div id="overlay" hidden>
+      <div class="card">
+        <p class="card-kicker" id="card-kicker">Scene complete</p>
+        <h2 id="card-title">Every lie found</h2>
+        <p id="card-body"></p>
+        <div class="card-stats" id="card-stats"></div>
+        <div class="card-actions">
+          <button id="card-primary" type="button">Next scene →</button>
+          <button id="card-secondary" type="button" class="ghost">Replay scene</button>
+        </div>
+      </div>
+    </div>
+    <div id="toast" hidden></div>
+  </section>
+
+  <footer id="controls">
+    <nav id="level-nav" aria-label="Scenes"></nav>
+    <div class="buttons">
+      <button id="btn-hint" type="button">✦ Hint <span id="hint-count">(3)</span> <kbd>H</kbd></button>
+      <button id="btn-pause" type="button">Pause <kbd>P</kbd></button>
+      <button id="btn-restart" type="button">Restart <kbd>R</kbd></button>
+      <button id="btn-sound" type="button">Sound on <kbd>S</kbd></button>
+    </div>
+    <p class="keys">Keyboard: <kbd>←↑↓→</kbd> move the brass reticle · <kbd>Enter</kbd> mark a spot · <kbd>Tab</kbd> switch painting · <kbd>1</kbd>–<kbd>5</kbd> jump to a scene</p>
+  </footer>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
